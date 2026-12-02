@@ -1,0 +1,147 @@
+{
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "evidence": {
+  "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+  "inputs": {
+   "description": "Create branded CompleteTech LLC security, safety, and launch-readiness review PDFs for agentic workflows.",
+   "icon_sha256": "2a22ef03a961e5de9b823f1bdf4a3ca9c6e0fd6c61fd844b98c1d9ff16592291",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": null,
+   "owner": "CompleteTech-Skills",
+   "repo": "agentic-security-review-skill",
+   "topics": [
+    "agentic-development",
+    "agentic-workflows",
+    "ai-safety",
+    "claude-skill",
+    "codex-skill",
+    "completetech",
+    "pdf-generator",
+    "security-review"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "49b47472e9cd5612723254a384b3a3812eb46887ccdbbb5eb4abb24a9b07e2bf"
+   },
+   "assets/examples/example.webp": {
+    "sha256": "88e46a52bb41e79a7f946ffb97bbaef93a194ec332136bb8137afc1cb142733c"
+   },
+   "docs/images/banner.png": {
+    "sha256": "1ee7dabc5f78d83ebe8a637f1819964246720e6b9b652132148a0442ffcd2db1"
+   },
+   "docs/images/card.svg": {
+    "sha256": "680e9b5437292568087c4ee959e7cece1675e2ce8c7c5d8a5d0160636fbb8cc6"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "8557ac0ebd973aee6cc78265a2677f5237b564cc3e69b3e8e23d2c0b63b8fd12",
+ "inputs": {
+  "description": "Create branded CompleteTech LLC security, safety, and launch-readiness review PDFs for agentic workflows.",
+  "icon_sha256": "2a22ef03a961e5de9b823f1bdf4a3ca9c6e0fd6c61fd844b98c1d9ff16592291",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": null,
+  "owner": "CompleteTech-Skills",
+  "repo": "agentic-security-review-skill",
+  "topics": [
+   "agentic-development",
+   "agentic-workflows",
+   "ai-safety",
+   "claude-skill",
+   "codex-skill",
+   "completetech",
+   "pdf-generator",
+   "security-review"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 61593,
+   "chips": [
+    {
+     "box": [
+      520,
+      237.2,
+      96.1,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Python"
+    },
+    {
+     "box": [
+      628.1,
+      237.2,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    },
+    {
+     "box": [
+      720.2,
+      237.2,
+      147.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "CI workflows"
+    }
+   ],
+   "fingerprint": "8557ac0ebd973aee6cc78265a2677f5237b564cc3e69b3e8e23d2c0b63b8fd12",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1248476392,
+   "scale": 1,
+   "sha256": "1ee7dabc5f78d83ebe8a637f1819964246720e6b9b652132148a0442ffcd2db1"
+  },
+  "card.svg": {
+   "bytes": 27248,
+   "fingerprint": "8557ac0ebd973aee6cc78265a2677f5237b564cc3e69b3e8e23d2c0b63b8fd12",
+   "repository_id": 1248476392,
+   "sha256": "680e9b5437292568087c4ee959e7cece1675e2ce8c7c5d8a5d0160636fbb8cc6"
+  }
+ },
+ "provenance": {
+  "fingerprint": "8557ac0ebd973aee6cc78265a2677f5237b564cc3e69b3e8e23d2c0b63b8fd12",
+  "first_run_at": "2026-12-01T07:47:32Z",
+  "last_changed_at": "2026-12-01T07:47:32Z",
+  "last_run_at": "2026-12-01T07:47:32Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/examples/example.webp",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/agentic-security-review-skill",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
