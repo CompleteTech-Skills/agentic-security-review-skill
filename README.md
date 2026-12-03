@@ -99,7 +99,7 @@ Rendered artifacts are drafts. Replace placeholders with verified workflow, data
 
 ## Example
 
-![Security Signoff Memo preview](assets/examples/example.webp)
+![Security Signoff Memo preview](assets/examples/example.png)
 
 Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx).
 
