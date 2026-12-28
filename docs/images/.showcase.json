@@ -1,0 +1,151 @@
+{
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Create branded CompleteTech LLC security, safety, and launch-readiness review PDFs for agentic workflows.",
+   "icon_sha256": "9bfc4daca078ae62304f31b5fe1bd1aea341623a783623b4cfdfad344481afd8",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": "841585fec10c547dce5e583f936755769d227437fec78cd637a396fc60291021",
+   "owner": "CompleteTech-Skills",
+   "repo": "agentic-security-review-skill",
+   "topics": [
+    "agent-skills",
+    "agentic-ai",
+    "agentic-development",
+    "agentic-workflows",
+    "ai-safety",
+    "claude-skill",
+    "codex-skill",
+    "completetech",
+    "pdf-generator",
+    "security-review"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "ace1d08000c235d6e5807688cdea0e04fc7ffe47c13ba25b05300781c7bc3169"
+   },
+   "assets/examples/example.png": {
+    "sha256": "3f10b0f55a50b241110a4b5204015265bea10b0431a0d1363b17681f32573479"
+   },
+   "docs/images/banner.png": {
+    "sha256": "f7eb7fc121bf3345e8a5a24b8b00dad25d6665b73aafb7c2883af139f865b543"
+   },
+   "docs/images/card.svg": {
+    "sha256": "9184a4090039de0d9a8c0413f3d3d47bf3ba176587476af49d4ebc78bb69e032"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "4e6a4ffd4ea920bad1d1867e677fff00703be25243088ddb754c7dae5006913f",
+ "inputs": {
+  "description": "Create branded CompleteTech LLC security, safety, and launch-readiness review PDFs for agentic workflows.",
+  "icon_sha256": "9bfc4daca078ae62304f31b5fe1bd1aea341623a783623b4cfdfad344481afd8",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": "841585fec10c547dce5e583f936755769d227437fec78cd637a396fc60291021",
+  "owner": "CompleteTech-Skills",
+  "repo": "agentic-security-review-skill",
+  "topics": [
+   "agent-skills",
+   "agentic-ai",
+   "agentic-development",
+   "agentic-workflows",
+   "ai-safety",
+   "claude-skill",
+   "codex-skill",
+   "completetech",
+   "pdf-generator",
+   "security-review"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 123632,
+   "chips": [
+    {
+     "box": [
+      520,
+      237.2,
+      170.0,
+      38
+     ],
+     "kind": "attr",
+     "source": "topics",
+     "text": "Claude · Codex"
+    },
+    {
+     "box": [
+      702.0,
+      237.2,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      810.1,
+      237.2,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "4e6a4ffd4ea920bad1d1867e677fff00703be25243088ddb754c7dae5006913f",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1248476392,
+   "scale": 2,
+   "sha256": "f7eb7fc121bf3345e8a5a24b8b00dad25d6665b73aafb7c2883af139f865b543"
+  },
+  "card.svg": {
+   "bytes": 24466,
+   "fingerprint": "4e6a4ffd4ea920bad1d1867e677fff00703be25243088ddb754c7dae5006913f",
+   "repository_id": 1248476392,
+   "sha256": "9184a4090039de0d9a8c0413f3d3d47bf3ba176587476af49d4ebc78bb69e032"
+  }
+ },
+ "provenance": {
+  "fingerprint": "4e6a4ffd4ea920bad1d1867e677fff00703be25243088ddb754c7dae5006913f",
+  "first_run_at": "2026-12-28T23:11:24Z",
+  "last_changed_at": "2026-12-28T23:11:24Z",
+  "last_run_at": "2026-12-28T23:11:24Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/examples/example.png",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/agentic-security-review-skill",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
