@@ -92,7 +92,7 @@ flowchart LR
 - `scripts/validate_package.py` - read-only validation of a full skill checkout.
 - `requirements.txt` - Python dependencies for branded PDF rendering.
 - `skill-package.json` - package kind, entry points, and network mode.
-- `agents/openai.yaml` - Codex display name and default prompt; implicit invocation is off.
+- `agents/openai.yaml` - Codex display name and default prompt; implicit invocation is intentionally off ([policy note](agents/README.md)).
 - `tests/` - tests for the package validator.
 - `QUALITY.md`, `CLAW_HUB_PUBLISHING.md`, `BRAND_ASSETS.md` - quality checks, ClawHub publishing status, and brand boundaries.
 - `assets/` - images, the diagram source, and rendered examples (see Assets).
