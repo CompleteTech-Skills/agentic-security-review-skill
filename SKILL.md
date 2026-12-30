@@ -35,6 +35,12 @@ This skill owns security, safety, permissions, data, credential, tool, and launc
 4. Use `references/security-positioning.md` for CompleteTech LLC security language and guardrails.
 5. Use `references/security-catalog.md` for the artifact library.
 6. Keep the review bounded and evidence-based. Do not claim compliance, certification, legal approval, penetration-test completion, production readiness, or guaranteed security unless the user provides verified evidence.
+7. At the decision and handoff step, apply the launch readiness rule from `references/security-lifecycle.md`: confirm mitigations, owners, evidence, monitoring, rollback, incident response, and signoff before marking anything ready, and do not mark a workflow ready when blockers or unknown critical controls remain. Keep readiness unresolved until each gap is closed. For every handoff, record:
+   - **Verified evidence:** the specific artifact, log, test output, or owner confirmation that supports each completed control (not the template text itself).
+   - **Missing facts and blockers:** each unverified control, open risk, or launch blocker, labeled explicitly as unknown or missing.
+   - **Decision owner:** the named role or person authorized to decide (`TBD` if not yet confirmed).
+   - **Required approval:** the specific human, client, security, or technical signoff required before proceeding.
+   - **Next action:** the concrete step and evidence needed before re-review or approval can be requested.
 
 ## Artifact Selection Guide
 
@@ -69,6 +75,31 @@ When several artifacts fit, start with the artifact closest to the change or dec
 - Separate facts from recommendations. Label unknowns, assumptions, residual risks, blockers, and owner decisions.
 - Recommend technical escalation when secrets may be exposed, logs are missing, sandboxing is weak, prompt injection can trigger tools, approval gates are bypassed, production rollback is unclear, or sensitive data flows are not understood.
 - Recommend client or human approval before launch, before expanding permissions, before connecting client systems, before sending external communications, and before closing incident follow-up.
+- Distinguish unfilled renderer placeholders from `TBD` in a reviewed draft. Unfilled placeholders such as `{client_name}`, `{workflow}`, or `{date}` remain when `scripts/render_security_review.py` is run without matching `--var` values and mean the template is not yet populated. `TBD` in a reviewed draft means the reviewer checked the field and intentionally marked a contact, fact, or evidence item as not yet known or verified. Neither `{placeholder}` nor `TBD` counts as completed evidence or approval.
+- Treat signoff and readiness template options as choices, not approvals. Lines such as `Status: approved / approved with conditions / not approved` in `security-signoff-memo` or `Ready / Not ready / Ready with conditions` in `production-readiness-security-checklist` convey no approval on their own. Never select `approved`, `approved with conditions`, `Ready`, or `Ready with conditions` on the owner's behalf; record a status only from an explicit decision by the named approver with supporting evidence.
+
+### Draft Handoff Examples (Synthetic)
+
+**1. Launch review with missing rollback evidence (unresolved)**
+
+For synthetic client `ExampleCo` and workflow `support triage agent (pilot)`, mapped against `production-readiness-security-checklist` and `security-signoff-memo`:
+
+- **Verified evidence:** Risk intake complete (`agentic-risk-intake`, reviewed); Permissions reviewed (`tool-permission-inventory`, read-only ticket lookup confirmed in staging).
+- **Missing facts and blockers:** Rollback plan ready is unresolved (no tested backout steps or credential revocation timing); Prompt-injection tests complete is `TBD` (not yet run); Incident owner identified is `TBD` (role assigned, contact routing unverified).
+- **Readiness Status (`production-readiness-security-checklist`):** `Not ready` (do not mark `Ready` or `Ready with conditions` while rollback evidence is missing and critical controls remain unknown). Conditions: none active until blockers close. Evidence: staging permission check only. Approver: `ExampleCo Release Lead` (contact `TBD`).
+- **Signoff draft (`security-signoff-memo`):** Artifacts reviewed: `agentic-risk-intake`, `tool-permission-inventory`, `production-readiness-security-checklist`. Evidence reviewed: staging read-only permission check. Open risks: prompt-injection behavior unverified. Launch blockers: missing tested rollback plan. Conditions: none active until blockers close. Status: `not approved` (template choices convey no approval). Approver: `ExampleCo Release Lead` (contact `TBD`). Scope of approval: none; production launch held. Expiration or next review: `TBD` after rollback test. Notes: draft handoff only, not approval to launch.
+- **Decision owner:** `ExampleCo Release Lead`, consulting the technical escalation owner on rollback.
+- **Required approval:** explicit launch signoff after rollback and prompt-injection evidence are verified.
+- **Next action:** draft and dry-run `rollback-plan`, execute `prompt-injection-test-plan`, verify the incident owner contact, attach evidence records, and re-run the readiness check before requesting signoff.
+
+**2. Verified decision limited to a specific scope**
+
+For the same synthetic `ExampleCo` workflow after staging evidence is collected (production and external email remain out of scope):
+
+- **Verified evidence:** `rollback-plan` dry-run recorded; `prompt-injection-test-plan` passed 4/4 staging cases with logs attached; external email action disabled in staging config; incident owner confirmed (contact recorded outside this public example).
+- **Open risks and launch blockers:** production credentials and external-action approval gate are not yet reviewed; production launch remains blocked.
+- **Signoff decision (`security-signoff-memo`):** Artifacts reviewed: `agentic-risk-intake`, `tool-permission-inventory`, `rollback-plan`, `prompt-injection-test-plan`, `production-readiness-security-checklist`. Evidence reviewed: staging rollback dry-run, staging prompt-injection logs, staging config confirming external send disabled. Open risks: production access and external actions unreviewed. Launch blockers: production launch blocked pending `external-action-review` and production readiness re-check. Conditions: keep external actions disabled and use staging credentials only. Status: `approved with conditions` (recorded from the approver's explicit decision). Approver: `ExampleCo Release Lead` (decision recorded in change ticket `CHG-0142`). Scope of approval: internal staging-only read-only ticket triage; no production access, no external emails. Expiration or next review: `2027-01-09`, or earlier if tools, permissions, credentials, models, data classes, or external actions change. Notes: project decision only; does not certify compliance or guarantee security.
+- **Next action:** treat the approval as valid strictly for staging; re-run the relevant artifacts and request a new decision before any production launch or scope expansion.
 
 ## Resource Guide
 
