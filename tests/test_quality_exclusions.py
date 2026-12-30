@@ -34,7 +34,7 @@ def write_minimal_valid_skill(root: Path, *, include_ignore: bool = True, includ
         "metadata:\n"
         "  openclaw:\n"
         "    skillKey: synthetic-skill\n"
-        "    homepage: https://github.com/CompleteTech-LLC/synthetic-skill\n"
+        "    homepage: https://github.com/CompleteTech-Skills/agentic-security-review-skill\n"
         "    requires:\n"
         "      bins:\n"
         "        - python3\n"

@@ -6,7 +6,7 @@ version: 1.0.2
 metadata:
   openclaw:
     skillKey: agentic-security-review-skill
-    homepage: https://github.com/CompleteTech-LLC/agentic-security-review-skill
+    homepage: https://github.com/CompleteTech-Skills/agentic-security-review-skill
     requires:
       bins:
         - python3
@@ -87,7 +87,7 @@ python3 scripts/render_security_review.py --stage launch --list
 python3 scripts/render_security_review.py --template agentic-risk-intake --var client_name=Acme --var workflow="support triage agent"
 ```
 
-Rendered artifacts are drafts. Replace placeholders with verified project facts before sending, storing, or relying on them.
+Rendered artifacts are drafts. Before handoff, replace each placeholder with a verified project fact or explicitly mark it unresolved; check that cited evidence supports the statements, and state the approval status and any pending owner decision. A generated artifact is not approval to send, publish, sign, or launch.
 
 ## Rendering to a Branded PDF
 
@@ -102,9 +102,15 @@ python3 scripts/render_security_review.py --template security-signoff-memo \
   --var client_name="Client Name" --var workflow="support triage"
 ```
 
-- `--no-pdf` emits Markdown only (the original behavior); `--no-cover` drops the cover page.
-- Already drafted the Markdown yourself? Render it directly: `python3 scripts/render_pdf.py --markdown artifact.md --out artifact.pdf --logo assets/logo.png --title "..."`.
-- The PDF supports a Markdown subset: `#`/`##`/`###` headings, paragraphs, `-` bullets, tables, `>` callouts, `**bold**`, and `[PAGE_BREAK]`. PDF requires `reportlab`; the optional `--png` preview requires `pypdfium2` and `pillow`. See `assets/examples/` for a rendered example.
+- `--no-pdf` emits Markdown only (the original behavior); `--no-cover` drops the cover page. Choose Markdown only when a portable, editable draft is more useful than a branded PDF, or when the PDF renderer is unavailable; it remains a draft and follows the same evidence and approval review.
+- To render existing demonstration Markdown directly, use it as the input and write to a fresh output path:
+
+  ```bash
+  python3 scripts/render_pdf.py --markdown assets/examples/example.md \
+    --out output/example-review.pdf --logo assets/logo.png --title "Demonstration Review"
+  ```
+
+- `assets/examples/example.md` is a committed input; files under `output/` are generated outputs. `assets/logo.png` is a checkout-only binary asset required by this direct PDF command. Text-only bundles can omit binary assets, including the local logo, and this command then needs a full checkout. The PDF supports a Markdown subset: `#`/`##`/`###` headings, paragraphs, `-` bullets, tables, `>` callouts, `**bold**`, and `[PAGE_BREAK]`. PDF requires `reportlab`; the optional `--png` preview requires `pypdfium2` and `pillow`. See `assets/examples/` for a rendered example.
 
 ## Network Boundary
 
