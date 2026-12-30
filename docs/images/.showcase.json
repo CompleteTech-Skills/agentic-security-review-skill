@@ -1,5 +1,5 @@
 {
- "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "config_sha256": "49c38d02734507c6293afc1c3f4fec704969d03c9bd1df4b1661dd924e1b857a",
  "evidence": {
   "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
   "inputs": {
@@ -44,13 +44,13 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "4e6a4ffd4ea920bad1d1867e677fff00703be25243088ddb754c7dae5006913f",
+ "fingerprint": "6d60266a410939223184fc8993a4f8482773bb94d83015ef513e1bdf9bc867ec",
  "inputs": {
   "description": "Create branded CompleteTech LLC security, safety, and launch-readiness review PDFs for agentic workflows.",
   "icon_sha256": "9bfc4daca078ae62304f31b5fe1bd1aea341623a783623b4cfdfad344481afd8",
   "language": "Python",
   "license": "MIT",
-  "override_sha256": "841585fec10c547dce5e583f936755769d227437fec78cd637a396fc60291021",
+  "override_sha256": "17e44b8b34fb2d18168cfa3fbb2ea735ef7fc0c62be6ab56eab2fbc04a5abbf9",
   "owner": "CompleteTech-Skills",
   "repo": "agentic-security-review-skill",
   "topics": [
@@ -70,43 +70,54 @@
  },
  "outputs": {
   "banner.png": {
-   "bytes": 123632,
+   "bytes": 130788,
    "chips": [
     {
      "box": [
       520,
       237.2,
-      170.0,
+      111.2,
       38
      ],
-     "kind": "attr",
-     "source": "topics",
-     "text": "Claude · Codex"
+     "kind": "key",
+     "source": "override",
+     "text": "Python 3"
     },
     {
      "box": [
-      702.0,
+      643.2,
       237.2,
-      96.1,
+      213.9,
       38
      ],
-     "kind": "attr",
-     "source": "meta",
-     "text": "Python"
+     "kind": "key",
+     "source": "override",
+     "text": "Branded PDF output"
     },
     {
      "box": [
-      810.1,
+      869.0,
       237.2,
-      63.6,
+      152.5,
       38
      ],
      "kind": "attr",
-     "source": "license",
-     "text": "MIT"
+     "source": "override",
+     "text": "20 templates"
+    },
+    {
+     "box": [
+      1033.5,
+      237.2,
+      163.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "Local renderer"
     }
    ],
-   "fingerprint": "4e6a4ffd4ea920bad1d1867e677fff00703be25243088ddb754c7dae5006913f",
+   "fingerprint": "6d60266a410939223184fc8993a4f8482773bb94d83015ef513e1bdf9bc867ec",
    "icon_source": "repo",
    "px": [
     2560,
@@ -114,7 +125,7 @@
    ],
    "repository_id": 1248476392,
    "scale": 2,
-   "sha256": "f7eb7fc121bf3345e8a5a24b8b00dad25d6665b73aafb7c2883af139f865b543"
+   "sha256": "c88ee85f5e8b58f0260943c3fc307de90fc09fdce5e8007840c9724b4fbc8e83"
   },
   "card.svg": {
    "bytes": 24466,
