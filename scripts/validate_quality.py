@@ -31,6 +31,13 @@ TEXT_SUFFIXES = {
     ".md", ".mmd", ".ps1", ".py", ".sh", ".svg", ".toml", ".txt", ".yaml", ".yml",
 }
 SPECIAL_TEXT_FILES = {"LICENSE", "README", "SKILL.md", "QUALITY.md", "CLAW_HUB_PUBLISHING.md", ".clawhubignore", ".env.example"}
+EXPECTED_HOMEPAGES = frozenset(
+    {
+        "https://github.com/CompleteTech-Skills/agentic-security-review-skill",
+        # GitHub redirects the documented pre-move repository path.
+        "https://github.com/CompleteTech-LLC/agentic-security-review-skill",
+    }
+)
 # Defensive filename patterns for private local environment and config files.
 # These exclusions keep sensitive local files out of structured parsing and publish bundles;
 # this validator does not read credentials or access live services.
@@ -260,6 +267,11 @@ def assert_dependency(openclaw: dict[str, Any], package: str) -> None:
         raise RuntimeError(f"metadata.openclaw.install must declare {package}")
 
 
+def is_expected_homepage(value: object) -> bool:
+    """Return whether a homepage is this skill's canonical or legacy repo URL."""
+    return isinstance(value, str) and value in EXPECTED_HOMEPAGES
+
+
 def validate_clawhub_bundle() -> None:
     data = frontmatter()
     name = data.get("name")
@@ -276,8 +288,8 @@ def validate_clawhub_bundle() -> None:
     if openclaw.get("skillKey") != name:
         raise RuntimeError("metadata.openclaw.skillKey must match name")
     homepage = openclaw.get("homepage")
-    if not homepage or not str(homepage).startswith("https://github.com/CompleteTech-LLC/"):
-        raise RuntimeError("metadata.openclaw.homepage must point to the CompleteTech GitHub repo")
+    if not is_expected_homepage(homepage):
+        raise RuntimeError("metadata.openclaw.homepage must point to this skill's CompleteTech GitHub repo")
     requires = openclaw.get("requires") or {}
     bins = requires.get("bins") or []
     if list(ROOT.glob("*.py")) or list((ROOT / "scripts").glob("*.py")):
