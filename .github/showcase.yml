@@ -1,2 +1,5 @@
 for: CompleteTech-Skills/agentic-security-review-skill
 subtitle: Security, safety and launch-readiness review PDFs
+chips:
+  key: ["Python 3", "Branded PDF output"]
+  attrs: ["20 templates", "Local renderer"]
