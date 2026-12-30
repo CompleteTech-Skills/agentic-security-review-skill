@@ -27,6 +27,9 @@ venv/
 env/
 ENV/
 
+# Defensive exclusions: prevent private local environment and config files from being
+# read as structured inputs during validation or included in ClawHub publish bundles.
+# Keep the committed example template allowed.
 .env
 .env.*
 !.env.example

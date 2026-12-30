@@ -30,13 +30,41 @@ TEXT_SUFFIXES = {
     "", ".css", ".cfg", ".csv", ".gitignore", ".gitattributes", ".html", ".ini", ".j2", ".js", ".json",
     ".md", ".mmd", ".ps1", ".py", ".sh", ".svg", ".toml", ".txt", ".yaml", ".yml",
 }
-SPECIAL_TEXT_FILES = {"LICENSE", "README", "SKILL.md", "QUALITY.md", "CLAW_HUB_PUBLISHING.md", ".clawhubignore"}
+SPECIAL_TEXT_FILES = {"LICENSE", "README", "SKILL.md", "QUALITY.md", "CLAW_HUB_PUBLISHING.md", ".clawhubignore", ".env.example"}
+# Defensive filename patterns for private local environment and config files.
+# These exclusions keep sensitive local files out of structured parsing and publish bundles;
+# this validator does not read credentials or access live services.
+LOCAL_SECRET_PATTERNS = (
+    ".env",
+    ".env.*",
+    "secrets.json",
+    "*_secret.ini",
+    "*_local.ini",
+)
+REQUIRED_CLAWHUBIGNORE_PATTERNS = (
+    "*.png",
+    "*.pdf",
+    "*.docx",
+    "*.ttf",
+    "preview/",
+    "output/",
+    *LOCAL_SECRET_PATTERNS,
+    "*.tmp",
+)
 DEFAULT_CLAWHUBIGNORE_PATTERNS = [
     "*.png", "*.jpg", "*.jpeg", "*.gif", "*.ico", "*.pdf", "*.docx", "*.ipynb", "*.ttf", "*.otf", "*.woff", "*.woff2",
     "preview/", "output/", "__pycache__/", "*.py[cod]", "*$py.class", ".mypy_cache/", ".pytest_cache/", ".ruff_cache/",
-    ".venv/", "venv/", "env/", "ENV/", ".env", ".env.*", "secrets.json", "*_secret.ini", "*_local.ini", "*.tmp",
+    ".venv/", "venv/", "env/", "ENV/", *LOCAL_SECRET_PATTERNS, "!.env.example", "*.tmp",
     ".DS_Store", "Thumbs.db", "desktop.ini",
 ]
+
+
+def is_sensitive_local_file(path: Path) -> bool:
+    """Return True for private local config filenames excluded before reading."""
+    name = path.name.lower()
+    if name == ".env.example":
+        return False
+    return any(fnmatch.fnmatchcase(name, pattern) for pattern in LOCAL_SECRET_PATTERNS)
 
 
 def iter_files(*suffixes: str) -> list[Path]:
@@ -73,15 +101,19 @@ def compile_python() -> None:
 
 
 def parse_structured_files() -> None:
-    yaml_files = iter_files(".yaml", ".yml")
+    yaml_files = [path for path in iter_files(".yaml", ".yml") if not is_sensitive_local_file(path)]
     yaml_module = cast(Any, yaml)
     if yaml_files and yaml_module is None:
         raise RuntimeError("PyYAML is required to parse YAML files")
     for path in yaml_files:
         yaml_module.safe_load(path.read_text(encoding="utf-8"))
     for path in iter_files(".json"):
+        if is_sensitive_local_file(path):
+            continue
         json.loads(path.read_text(encoding="utf-8"))
     for path in iter_files(".ini"):
+        if is_sensitive_local_file(path):
+            continue
         parser = configparser.RawConfigParser()
         with path.open(encoding="utf-8") as handle:
             parser.read_file(handle)
@@ -191,6 +223,8 @@ def ignore_patterns() -> list[str]:
 
 def ignored(rel: str, patterns: list[str]) -> bool:
     rel = rel.replace("\\", "/")
+    result = False
+    name = Path(rel).name
     for pattern in patterns:
         negated = pattern.startswith("!")
         candidate = pattern[1:] if negated else pattern
@@ -199,10 +233,10 @@ def ignored(rel: str, patterns: list[str]) -> bool:
         elif "/" in candidate:
             matched = fnmatch.fnmatch(rel, candidate)
         else:
-            matched = fnmatch.fnmatch(Path(rel).name, candidate)
+            matched = fnmatch.fnmatch(name, candidate)
         if matched:
-            return not negated
-    return False
+            result = not negated
+    return result
 
 
 def publish_candidate_files(patterns: list[str]) -> list[Path]:
@@ -258,7 +292,7 @@ def validate_clawhub_bundle() -> None:
         assert_dependency(openclaw, "pyyaml")
 
     patterns = ignore_patterns()
-    for required_pattern in ["*.png", "*.pdf", "*.docx", "*.ttf", "preview/", "output/", ".env", "*.tmp"]:
+    for required_pattern in REQUIRED_CLAWHUBIGNORE_PATTERNS:
         if required_pattern not in patterns:
             raise RuntimeError(f".clawhubignore missing required pattern: {required_pattern}")
     candidate_files = publish_candidate_files(patterns)
